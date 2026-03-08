@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Golden Spice - A premium fine dining experience with exquisite dishes, elegant ambiance, and exceptional service.">
+    <title>Golden Spice | Premium Fine Dining</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Styles for Index Page */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 17, 13, 0.7), rgba(26, 17, 13, 0.5)), url('images/hero.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--clr-white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--clr-accent);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero .btn {
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Story Section */
+        .story-section {
+            background-color: var(--clr-background);
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text {
+            padding-right: 2rem;
+        }
+
+        .story-img-wrapper {
+            position: relative;
+        }
+
+        .story-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--clr-accent);
+            z-index: 0;
+        }
+
+        .story-img {
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Featured Dishes */
+        .featured-section {
+            background-color: var(--clr-white);
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .dish-card {
+            background-color: var(--clr-background);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .dish-img-container {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .dish-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dish-card:hover .dish-img-container img {
+            transform: scale(1.05);
+        }
+
+        .dish-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .dish-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--clr-dark);
+        }
+
+        .dish-desc {
+            font-size: 0.9rem;
+            color: var(--clr-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .dish-price {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--clr-accent);
+            font-size: 1.2rem;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            background-color: var(--clr-dark);
+            color: var(--clr-white);
+            text-align: center;
+            background-image: linear-gradient(rgba(26, 17, 13, 0.9), rgba(26, 17, 13, 0.9)), url('images/interior.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .reviews-section h2::after {
+            background-color: var(--clr-accent);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .review-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+        }
+
+        .stars {
+            color: var(--clr-accent);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ddd;
+        }
+
+        .reviewer {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--clr-white);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Index adjustments */
+        @media screen and (max-width: 768px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-img-wrapper::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">Golden <span>Spice</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html#reservation" class="btn btn-outline" style="padding: 0.5rem 1rem; border-radius: 2px;">Reserve</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Golden Spice</h1>
+            <p class="hero-subtitle">Taste the extraordinary</p>
+            <a href="contact.html#reservation" class="btn btn-primary">Reserve a Table</a>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section fade-in" id="about">
+        <div class="container story-grid">
+            <div class="story-text">
+                <h2>Our Story</h2>
+                <p>Welcome to Golden Spice, where culinary tradition meets modern elegance. Nestled in the heart of the city, we craft exquisite dining experiences using the finest, locally-sourced ingredients and centuries-old recipes refined for the contemporary palate.</p>
+                <p>Every dish tells a story of passion, culture, and artistry. Step into our welcoming sanctuary defined by warm golden hues and dark woods, and allow our world-class chefs to take you on an unforgettable gastronomic journey.</p>
+                <br>
+                <a href="about.html" class="btn btn-outline">Read More</a>
+            </div>
+            <div class="story-img-wrapper">
+                <img src="images/interior.png" alt="Restaurant Interior" class="story-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="featured-section fade-in" id="menu-preview">
+        <div class="container">
+            <h2>Signature Creations</h2>
+            <div class="dish-grid">
+                <!-- Dish 1 -->
+                <div class="dish-card">
+                    <div class="dish-img-container">
+                        <img src="images/dish1.png" alt="Truffle Infused Scallops">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Truffle Infused Scallops</h3>
+                        <p class="dish-desc">Pan-seared sea scallops resting on a bed of delicate cauliflower purée, finished with black truffle shavings.</p>
+                        <span class="dish-price">$38</span>
+                    </div>
+                </div>
+                <!-- Dish 2 -->
+                <div class="dish-card">
+                    <div class="dish-img-container">
+                        <img src="images/dish2.png" alt="Golden Herb Crusted Lamb">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Herbed Rack of Lamb</h3>
+                        <p class="dish-desc">Succulent lamb rack encased in our signature golden crust, served with roasted root vegetables and a rich dark jus.</p>
+                        <span class="dish-price">$52</span>
+                    </div>
+                </div>
+                <!-- Dish 3 -->
+                <div class="dish-card">
+                    <div class="dish-img-container">
+                        <img src="images/dish3.png" alt="Saffron & Gold Leaf Dessert">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Saffron Velvet Panna Cotta</h3>
+                        <p class="dish-desc">A rich, creamy saffron-infused panna cotta crowned with edible 24k gold leaf and wild berries.</p>
+                        <span class="dish-price">$24</span>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="menu.html" class="btn btn-primary">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section fade-in" id="reviews">
+        <div class="container">
+            <h2 style="color: var(--clr-white);">What Our Guests Say</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"An absolute triumph of flavor. The ambiance is spectacular and the service is impeccably attentive without being intrusive. A must-visit."</p>
+                    <span class="reviewer">- Eleanor R.</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"From the moment we walked in to the final bite of the Saffron Panna Cotta, everything was perfection. The best dining experience setting in the city."</p>
+                    <span class="reviewer">- Marcus V.</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"Beautiful decor with those elegant dark brown and gold tones. The lamb was cooked to absolute perfection. Will definitely be returning for our anniversary."</p>
+                    <span class="reviewer">- Sarah & Tom H.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Contact Preview -->
+    <section class="contact-preview fade-in" style="background-color: var(--clr-background);">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h2>Visit Us</h2>
+                    <p style="margin-bottom: 2rem;">Experience the magic of Golden Spice in person. We look forward to welcoming you.</p>
+                    
+                    <div style="margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--clr-accent); font-size: 1.2rem; margin-top: 4px;"></i>
+                        <div>
+                            <strong style="color: var(--clr-dark); display: block; margin-bottom: 0.2rem;">Address</strong>
+                            <p style="margin: 0;">123 Culinary Avenue, Gourmet District<br>New York, NY 10012</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
+                        <i class="fas fa-clock" style="color: var(--clr-accent); font-size: 1.2rem; margin-top: 4px;"></i>
+                        <div>
+                            <strong style="color: var(--clr-dark); display: block; margin-bottom: 0.2rem;">Opening Hours</strong>
+                            <p style="margin: 0;">Mon - Thu: 5:00 PM - 10:00 PM<br>Fri - Sat: 5:00 PM - 11:30 PM<br>Sun: 4:00 PM - 9:30 PM</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+                        <i class="fas fa-phone" style="color: var(--clr-accent); font-size: 1.2rem; margin-top: 4px;"></i>
+                        <div>
+                            <strong style="color: var(--clr-dark); display: block; margin-bottom: 0.2rem;">Reservations</strong>
+                            <p style="margin: 0;">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 300px; height: 400px;">
+                    <!-- Embedded Google Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d3023.366299863479!2d-73.99281788899538!3d40.73200723620958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a4c84dc3df%3A0xc6fb6c75c88b201a!2sWashington%20Square%20Park!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-img">Golden <span>Spice</span></div>
+                    <p>Elevating culinary traditions with modern elegance and an unforgettable atmosphere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="about.html">About Us</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <a href="#"><i class="fab fa-instagram" style="margin-right: 8px;"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-facebook-f" style="margin-right: 8px;"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter" style="margin-right: 8px;"></i> Twitter</a>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Golden Spice Restaurant. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
